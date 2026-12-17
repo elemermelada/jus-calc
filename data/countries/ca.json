@@ -1,0 +1,39 @@
+{
+  "country": "CA",
+  "country_name": "Canada",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with Immigration, Refugees and Citizenship Canada before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": ["Citizenship Act (R.S.C., 1985, c. C-29) s.3, as amended by the 2009 'first generation limit' reform"],
+  "grants": [
+    {
+      "id": "jus-soli",
+      "nature": "automatic",
+      "summary": "Born in Canada is automatically Canadian, regardless of parents' status.",
+      "legal_basis": "Citizenship Act s.3(1)(a)",
+      "condition": { "born_in_target": {} },
+      "notes": "Narrow exception for children of foreign diplomats not modeled."
+    },
+    {
+      "id": "descent-first-generation",
+      "nature": "automatic",
+      "summary": "Born abroad to a Canadian parent who was themselves born in Canada or naturalized (i.e. not already a citizen 'by descent') is automatically Canadian.",
+      "legal_basis": "Citizenship Act s.3(3)-(5) (2009 first-generation limit)",
+      "condition": {
+        "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["birth_in_country", "naturalization"] }
+      }
+    },
+    {
+      "id": "descent-beyond-first-generation-crown-servant-exception",
+      "nature": "conditional",
+      "summary": "Born abroad to a Canadian parent who themselves acquired citizenship by descent (born abroad) can still be Canadian if that parent was, at the time, a Crown servant posted abroad (narrow exception to the first-generation limit).",
+      "legal_basis": "Citizenship Act s.3(3)-(5)",
+      "condition": {
+        "all": [
+          { "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["descent"] } },
+          { "unknown_fact": { "message": "Whether a parent was a Crown servant (federal/provincial) posted abroad at the time -- the only exception to the first-generation descent limit -- is not captured by this input." } }
+        ]
+      },
+      "notes": "Outside this narrow exception, descent beyond the first generation born abroad does not transmit citizenship automatically."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "country": "MX",
+  "country_name": "Mexico",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with Mexico's Secretaría de Relaciones Exteriores before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": ["Constitución Política de los Estados Unidos Mexicanos, Art. 30"],
+  "grants": [
+    {
+      "id": "jus-soli",
+      "nature": "automatic",
+      "summary": "Born in Mexican territory is automatically Mexican by birth, regardless of parents' nationality.",
+      "legal_basis": "Constitución Art. 30(A)(I)",
+      "condition": { "born_in_target": {} }
+    },
+    {
+      "id": "descent-unlimited",
+      "nature": "automatic",
+      "summary": "Born abroad to at least one Mexican parent (by birth or naturalization) is automatically Mexican, with no generation limit.",
+      "legal_basis": "Constitución Art. 30(A)(II)",
+      "condition": {
+        "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["birth_in_country", "descent", "naturalization"] }
+      },
+      "notes": "Registering the birth with a Mexican consulate/civil registry is required to document the citizenship, but the citizenship itself attaches at birth rather than by discretionary grant."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "country": "IT",
+  "country_name": "Italy",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with an Italian consulate before relying on this -- Italian descent (jure sanguinis) citizenship was significantly reformed in 2025 and interpretations are still settling.",
+  "last_reviewed": "2026-12-17",
+  "sources": [
+    "Legge 5 febbraio 1992, n. 91",
+    "Decreto-Legge 36/2025 (convertito con modificazioni dalla Legge 74/2025) -- the 2025 jure sanguinis reform capping automatic transmission at two generations born abroad"
+  ],
+  "grants": [
+    {
+      "id": "descent-within-two-generations-abroad",
+      "nature": "automatic",
+      "summary": "Born to an Italian-citizen parent is automatically Italian if that parent was born in Italy, OR was themselves born abroad but is no more than one generation removed from an ancestor born in Italy (i.e. a parent or grandparent of the child was born in Italy).",
+      "legal_basis": "Legge 91/1992 Art. 1, as amended by D.L. 36/2025",
+      "condition": {
+        "parent_generation_le": { "parent": "any", "country": "$target", "max": 2 }
+      },
+      "notes": "The 2025 reform (effective for citizenship claimed after 27 Mar 2025) restricts automatic descent citizenship to people with a parent or grandparent born in Italy, reversing the prior unlimited-generations rule. Claims and cases predating the reform may be governed by the old, unlimited-generation rule -- not modeled here; check the actual dates with a specialist."
+    },
+    {
+      "id": "descent-beyond-two-generations",
+      "nature": "conditional",
+      "summary": "Born to a parent more than two generations removed from an Italian-born ancestor generally no longer qualifies automatically under the 2025 reform, though transitional/grandfathering provisions and residency-based routes may apply.",
+      "legal_basis": "D.L. 36/2025",
+      "condition": {
+        "all": [
+          { "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["descent"] } },
+          { "not": { "parent_generation_le": { "parent": "any", "country": "$target", "max": 2 } } },
+          { "unknown_fact": { "message": "Transitional rules (e.g. applications already filed before the reform, or cases recognized by courts) could still apply and are not modeled here." } }
+        ]
+      }
+    }
+  ]
+}

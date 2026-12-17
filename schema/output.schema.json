@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "jus-calculator/output.schema.json",
+  "title": "Jus Calculator Output",
+  "type": "object",
+  "required": ["disclaimer", "candidate_countries", "results"],
+  "additionalProperties": false,
+  "properties": {
+    "disclaimer": { "type": "string" },
+    "candidate_countries": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Countries considered: every nationality held by a parent, plus the child's birth country. Only these are evaluated/reported."
+    },
+    "results": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/countryResult" }
+    }
+  },
+  "$defs": {
+    "countryResult": {
+      "type": "object",
+      "required": ["country", "status", "matched_grants", "unmatched_grants"],
+      "additionalProperties": false,
+      "properties": {
+        "country": { "type": "string" },
+        "country_name": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["automatic", "upon_application", "conditional", "needs_review", "not_applicable"],
+          "description": "Best (highest-certainty) status achieved. automatic > upon_application > conditional > needs_review > not_applicable."
+        },
+        "matched_grants": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/grantResult" },
+          "description": "Legal bases under which the child DOES qualify given the input facts."
+        },
+        "unmatched_grants": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/grantResult" },
+          "description": "Legal bases under which the child does NOT qualify, with the specific reason(s) why, explaining a not_applicable (or partially applicable) result."
+        },
+        "data_quality": {
+          "type": "string",
+          "enum": ["reviewed", "unreviewed"],
+          "description": "Whether this country's rule file has had last_reviewed set/checked recently."
+        }
+      }
+    },
+    "grantResult": {
+      "type": "object",
+      "required": ["id", "nature", "summary", "matched"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "nature": { "type": "string", "enum": ["automatic", "upon_application", "conditional"] },
+        "summary": { "type": "string" },
+        "legal_basis": { "type": "string" },
+        "matched": { "type": "boolean" },
+        "reasons_failed": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Human-readable reasons this grant's condition was not satisfied, present only when matched=false."
+        },
+        "needs_review": {
+          "type": "boolean",
+          "description": "True if evaluation hit an 'unknown_fact' leaf — the engine could not fully determine this grant from the given predicates."
+        }
+      }
+    }
+  }
+}

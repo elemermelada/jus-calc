@@ -1,0 +1,62 @@
+{
+  "country": "NZ",
+  "country_name": "New Zealand",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with the Department of Internal Affairs / a New Zealand immigration lawyer before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": ["Citizenship Act 1977 (NZ), s.6, 7"],
+  "grants": [
+    {
+      "id": "parent-citizen-or-resident-at-birth",
+      "nature": "automatic",
+      "summary": "Born in New Zealand to at least one parent who was a New Zealand citizen, or a resident entitled to be in New Zealand indefinitely, at the time of birth is automatically a New Zealand citizen.",
+      "legal_basis": "Citizenship Act 1977 (NZ), s.6",
+      "condition": {
+        "all": [
+          { "born_in_target": {} },
+          { "any": [
+            { "parent_nationality": { "parent": "any", "country": "$target" } },
+            { "unknown_fact": { "message": "Whether a parent held resident status entitled to be in New Zealand indefinitely (rather than citizenship) at the time of birth is not captured by this input, but is sufficient on its own." } }
+          ] }
+        ]
+      }
+    },
+    {
+      "id": "ten-year-resident",
+      "nature": "conditional",
+      "summary": "Born in New Zealand to parents who are neither citizens nor residents entitled to be there indefinitely becomes a citizen automatically once the child has been resident in New Zealand for 10 years.",
+      "legal_basis": "Citizenship Act 1977 (NZ), s.6(1)(b)",
+      "condition": {
+        "all": [
+          { "born_in_target": {} },
+          { "child_resided_years_ge": { "country": "$target", "years": 10 } }
+        ]
+      }
+    },
+    {
+      "id": "descent-one-generation",
+      "nature": "automatic",
+      "summary": "Born abroad to a parent who is a New Zealand citizen other than solely by descent, or who is a citizen by descent no more than one generation removed, is automatically a New Zealand citizen by descent.",
+      "legal_basis": "Citizenship Act 1977 (NZ), s.7",
+      "condition": {
+        "any": [
+          { "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["birth_in_country", "naturalization"] } },
+          { "parent_generation_le": { "parent": "any", "country": "$target", "max": 1 } }
+        ]
+      }
+    },
+    {
+      "id": "descent-beyond-one-generation-residence-exception",
+      "nature": "conditional",
+      "summary": "Born abroad to a parent who is themselves a New Zealand citizen by descent more than one generation removed does not automatically transmit citizenship, unless the family can show a genuine connection through actual residence in New Zealand.",
+      "legal_basis": "Citizenship Act 1977 (NZ), s.7",
+      "condition": {
+        "all": [
+          { "not": { "parent_generation_le": { "parent": "any", "country": "$target", "max": 1 } } },
+          { "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["descent"] } },
+          { "unknown_fact": { "message": "Descent citizens born abroad generally cannot transmit citizenship by descent a second time without the family actually residing in New Zealand; whether that residence requirement is met is not captured by this input." } }
+        ]
+      },
+      "notes": "Simplified: models the general bar beyond one generation and flags the narrow residence-based exception as needing manual review rather than modeling its precise residency test."
+    }
+  ]
+}

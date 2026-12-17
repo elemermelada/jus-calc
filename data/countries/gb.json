@@ -1,0 +1,57 @@
+{
+  "country": "GB",
+  "country_name": "United Kingdom",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with UKVI / a UK immigration solicitor before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": ["British Nationality Act 1981, ss.1-3"],
+  "grants": [
+    {
+      "id": "jus-soli-parent-citizen-or-settled",
+      "nature": "automatic",
+      "summary": "Born in the UK to a parent who is a British citizen, or settled (has indefinite leave to remain / equivalent) at the time of birth, is automatically British.",
+      "legal_basis": "British Nationality Act 1981 s.1(1)",
+      "condition": {
+        "all": [
+          { "born_in_target": {} },
+          { "any": [
+            { "parent_nationality": { "parent": "any", "country": "$target" } },
+            { "unknown_fact": { "message": "Whether either parent was 'settled' (ILR, EU settled status, etc.) in the UK at the time of birth is not captured by this input, but is sufficient on its own even without British nationality." } }
+          ] }
+        ]
+      }
+    },
+    {
+      "id": "jus-soli-ten-year-residence",
+      "nature": "conditional",
+      "summary": "Born in the UK to parents who are neither British nor settled can still become British (by registration) if the child lives in the UK for their first 10 years.",
+      "legal_basis": "British Nationality Act 1981 s.1(4)",
+      "condition": {
+        "all": [
+          { "born_in_target": {} },
+          { "child_resided_years_ge": { "country": "$target", "years": 10 } }
+        ]
+      }
+    },
+    {
+      "id": "descent-otherwise-than-by-descent",
+      "nature": "automatic",
+      "summary": "Born abroad to a British parent who is themselves British 'otherwise than by descent' (i.e. was born/naturalised/adopted in the UK, not merely born abroad to a British parent) is automatically British 'by descent'.",
+      "legal_basis": "British Nationality Act 1981 s.2(1)",
+      "condition": {
+        "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["birth_in_country", "naturalization"] }
+      }
+    },
+    {
+      "id": "descent-second-generation-registration",
+      "nature": "conditional",
+      "summary": "Born abroad to a British parent who is themselves British 'by descent' (i.e. generation 2+) does not automatically acquire British citizenship, but can sometimes still register as British (e.g. if the family then lives in the UK for 3 years, or under discretionary provisions).",
+      "legal_basis": "British Nationality Act 1981 s.3",
+      "condition": {
+        "all": [
+          { "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["descent"] } },
+          { "unknown_fact": { "message": "Discretionary/alternative registration routes under s.3 (e.g. 3 years' UK residence as a family, or Home Secretary discretion) depend on facts this input doesn't capture." } }
+        ]
+      }
+    }
+  ]
+}

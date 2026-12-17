@@ -1,0 +1,44 @@
+{
+  "country": "RU",
+  "country_name": "Russia",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with a Russian consulate / migration lawyer before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": ["Federal Law No. 62-FZ \"On Citizenship of the Russian Federation\" (2002, as amended), Art. 12"],
+  "grants": [
+    {
+      "id": "both-parents-russian",
+      "nature": "automatic",
+      "summary": "Both parents are Russian citizens: the child is automatically Russian regardless of where the child was born.",
+      "legal_basis": "Federal Law No. 62-FZ, Art. 12(1)(a)",
+      "condition": {
+        "parent_nationality": { "parent": "both", "country": "$target" }
+      }
+    },
+    {
+      "id": "one-parent-russian-born-in-russia",
+      "nature": "automatic",
+      "summary": "One parent is Russian and the child is born in Russia: the child is automatically Russian regardless of the other parent's status.",
+      "legal_basis": "Federal Law No. 62-FZ, Art. 12(1)(a)",
+      "condition": {
+        "all": [
+          { "parent_nationality": { "parent": "any", "country": "$target" } },
+          { "born_in_target": {} }
+        ]
+      }
+    },
+    {
+      "id": "one-parent-russian-other-possibly-stateless-born-abroad",
+      "nature": "conditional",
+      "summary": "One parent is Russian, the child is born abroad, and the other parent is stateless: the child is automatically Russian. If the other parent instead holds a foreign nationality, the child does NOT automatically acquire Russian citizenship in this scenario.",
+      "legal_basis": "Federal Law No. 62-FZ, Art. 12(1)(b)",
+      "condition": {
+        "all": [
+          { "parent_nationality": { "parent": "any", "country": "$target" } },
+          { "not": { "born_in_target": {} } },
+          { "unknown_fact": { "message": "Whether the OTHER parent is stateless (as opposed to a foreign national) is not captured by this input. If the other parent is stateless, the child is automatically Russian under Art. 12(1)(b); if the other parent holds a foreign nationality, Russian law does NOT grant automatic citizenship in this born-abroad scenario." } }
+        ]
+      },
+      "notes": "This input models a parent's nationalities as a list of claims, not an open/closed-world 'this parent holds no other nationality' fact, so the engine cannot distinguish 'stateless' from 'foreign national of an unlisted country' for the other parent. Where the other parent's foreign nationality IS listed/known, the all[] here still only reaches 'needs review' via the unknown_fact, since the predicates don't let this grant affirmatively rule itself out — a human must check whether the other parent is actually stateless before treating this as granted."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "country": "AU",
+  "country_name": "Australia",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with the Department of Home Affairs / an Australian immigration lawyer before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": ["Australian Citizenship Act 2007, s.12, 16"],
+  "grants": [
+    {
+      "id": "parent-citizen-or-pr-at-birth",
+      "nature": "automatic",
+      "summary": "Born in Australia to at least one parent who was an Australian citizen or permanent resident at the time of birth is automatically Australian.",
+      "legal_basis": "Australian Citizenship Act 2007, s.12",
+      "condition": {
+        "all": [
+          { "born_in_target": {} },
+          { "any": [
+            { "parent_nationality": { "parent": "any", "country": "$target" } },
+            { "unknown_fact": { "message": "Whether a parent held Australian permanent-resident status (rather than citizenship) at the time of birth is not captured by this input, but is sufficient on its own." } }
+          ] }
+        ]
+      }
+    },
+    {
+      "id": "ten-year-ordinarily-resident",
+      "nature": "conditional",
+      "summary": "Born in Australia to parents who are neither citizens nor permanent residents becomes a citizen automatically once the child has been ordinarily resident in Australia for the first 10 years of life.",
+      "legal_basis": "Australian Citizenship Act 2007, s.12(1)(b)",
+      "condition": {
+        "all": [
+          { "born_in_target": {} },
+          { "child_resided_years_ge": { "country": "$target", "years": 10 } }
+        ]
+      }
+    },
+    {
+      "id": "descent-one-generation",
+      "nature": "automatic",
+      "summary": "Born abroad to a parent who is an Australian citizen by birth in Australia or naturalization, or who is a citizen by descent no more than one generation removed, is automatically Australian by descent.",
+      "legal_basis": "Australian Citizenship Act 2007, s.16",
+      "condition": {
+        "any": [
+          { "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["birth_in_country", "naturalization"] } },
+          { "parent_generation_le": { "parent": "any", "country": "$target", "max": 1 } }
+        ]
+      }
+    },
+    {
+      "id": "descent-beyond-one-generation-residence-exception",
+      "nature": "conditional",
+      "summary": "Born abroad to a parent who is themselves an Australian citizen by descent more than one generation removed does not automatically transmit citizenship, unless the family can show a genuine connection through actual residence in Australia.",
+      "legal_basis": "Australian Citizenship Act 2007, s.16",
+      "condition": {
+        "all": [
+          { "not": { "parent_generation_le": { "parent": "any", "country": "$target", "max": 1 } } },
+          { "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["descent"] } },
+          { "unknown_fact": { "message": "Descent citizens born abroad generally cannot transmit citizenship by descent a second time without the family actually residing in Australia; whether that residence requirement is met is not captured by this input." } }
+        ]
+      },
+      "notes": "Simplified: models the general bar beyond one generation and flags the narrow residence-based exception as needing manual review rather than modeling its precise residency test."
+    }
+  ]
+}

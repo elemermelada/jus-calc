@@ -1,0 +1,32 @@
+{
+  "country": "BR",
+  "country_name": "Brazil",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with Brazil's Ministério das Relações Exteriores before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": ["Constituição Federal, Art. 12", "Lei 13.445/2017"],
+  "grants": [
+    {
+      "id": "jus-soli",
+      "nature": "automatic",
+      "summary": "Born in Brazil is automatically Brazilian, regardless of parents' nationality (unless both parents are foreign and one is serving their government in Brazil).",
+      "legal_basis": "Constituição Art. 12(I)(a)",
+      "condition": {
+        "all": [
+          { "born_in_target": {} },
+          { "unknown_fact": { "message": "Whether a parent is in Brazil in service of a foreign government (the sole exception to jus soli here) is not captured by this input -- assumed not applicable unless you know otherwise." } }
+        ]
+      },
+      "notes": "The unknown_fact leaf means this will show as needs_review rather than a clean automatic; in the overwhelming majority of real cases the exception does not apply."
+    },
+    {
+      "id": "descent-registered",
+      "nature": "upon_application",
+      "summary": "Born abroad to a Brazilian parent is Brazilian once the birth is registered at a Brazilian consulate (or, if not registered abroad, once the child later resides in Brazil and opts for the nationality).",
+      "legal_basis": "Constituição Art. 12(I)(c)",
+      "condition": {
+        "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["birth_in_country", "descent", "naturalization"] }
+      },
+      "notes": "No generation limit is specified in Brazilian law."
+    }
+  ]
+}

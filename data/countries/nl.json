@@ -1,0 +1,46 @@
+{
+  "country": "NL",
+  "country_name": "Netherlands",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with a Dutch embassy/consulate (IND) or an immigration lawyer before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": ["Rijkswet op het Nederlanderschap (RWN), Art. 3-4, 11"],
+  "grants": [
+    {
+      "id": "descent-parent-born-or-naturalized-in-nl",
+      "nature": "automatic",
+      "summary": "Born (anywhere) to a Dutch-citizen parent who was themselves born in the Netherlands or naturalised is automatically Dutch.",
+      "legal_basis": "RWN Art. 3(1)",
+      "condition": {
+        "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["birth_in_country", "naturalization"] }
+      }
+    },
+    {
+      "id": "descent-parent-citizen-by-descent-born-abroad-registered",
+      "nature": "conditional",
+      "summary": "Born abroad to a Dutch parent whose own Dutch nationality is itself by descent only passes on if the birth is registered with a Dutch consulate before the child turns 1.",
+      "legal_basis": "RWN Art. 3-4",
+      "condition": {
+        "all": [
+          { "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["descent"] } },
+          { "not": { "born_in_target": {} } },
+          { "parent_registered_by_deadline": { "parent": "any", "country": "$target" } }
+        ]
+      },
+      "notes": "Mirrors Germany's one-year registration requirement for second-generation-abroad descent: a Dutch parent who is themselves 'by descent' cannot pass Dutch nationality further down the line to a child born abroad without timely consular registration."
+    },
+    {
+      "id": "triple-jus-soli",
+      "nature": "conditional",
+      "summary": "A rare rule grants Dutch nationality to a third generation born in the Netherlands, where both the parent and grandparent were also born there and the parent was resident in the Netherlands at the time of the child's birth.",
+      "legal_basis": "RWN Art. 11",
+      "condition": {
+        "all": [
+          { "born_in_target": {} },
+          { "parent_born_in": { "parent": "any", "country": "$target" } },
+          { "unknown_fact": { "message": "The 'triple jus soli' rule additionally requires that the parent's OWN parent (the child's grandparent) was also born in the Netherlands and that the Dutch parent was resident in the Netherlands at the time of birth. This input has no concept of grandparents, so only the parent-born-in-NL half of the condition can be checked; the grandparent generation is not modeled at all." } }
+        ]
+      },
+      "notes": "This schema is grandparent-blind: it tracks only the child's parents, not further ancestors, so the full triple jus soli condition can never be conclusively confirmed by this engine -- it will always surface as needs-review when the parent was born in NL and the child is too."
+    }
+  ]
+}

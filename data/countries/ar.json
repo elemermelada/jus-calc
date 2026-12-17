@@ -1,0 +1,25 @@
+{
+  "country": "AR",
+  "country_name": "Argentina",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with Argentina's Registro Nacional de las Personas / a consulate before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": ["Ley 346 de Ciudadanía Argentina"],
+  "grants": [
+    {
+      "id": "jus-soli",
+      "nature": "automatic",
+      "summary": "Born in Argentine territory is automatically Argentine, regardless of parents' nationality.",
+      "legal_basis": "Ley 346 Art. 1(1)",
+      "condition": { "born_in_target": {} }
+    },
+    {
+      "id": "descent-by-option",
+      "nature": "upon_application",
+      "summary": "Born abroad to an Argentine parent can claim Argentine nationality ('nacionalidad por opción'), no generation limit specified, via application at a consulate.",
+      "legal_basis": "Ley 346 Art. 1(3)",
+      "condition": {
+        "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["birth_in_country", "descent", "naturalization"] }
+      }
+    }
+  ]
+}

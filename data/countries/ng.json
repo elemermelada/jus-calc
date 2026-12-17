@@ -1,0 +1,19 @@
+{
+  "country": "NG",
+  "country_name": "Nigeria",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with the Nigeria Immigration Service / a Nigerian lawyer before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": ["Constitution of the Federal Republic of Nigeria 1999, Chapter III, s.25-26"],
+  "grants": [
+    {
+      "id": "citizen-parent-any-birthplace",
+      "nature": "automatic",
+      "summary": "Born anywhere to at least one Nigerian-citizen parent is automatically Nigerian, regardless of where the child is born.",
+      "legal_basis": "Constitution of the Federal Republic of Nigeria 1999, s.25",
+      "condition": {
+        "parent_nationality": { "parent": "any", "country": "$target" }
+      },
+      "notes": "Simplified: no generation cap is modeled. The constitutional text actually ties transmission partly to a parent or grandparent being 'a person belonging to a community indigenous to Nigeria', a concept this schema cannot represent, so this grant is broader than the strict legal test in some edge cases. Nigeria does not grant birthright citizenship to a child born on its territory to two foreign parents; that is deliberately not modeled as a separate grant."
+    }
+  ]
+}

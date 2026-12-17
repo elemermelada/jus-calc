@@ -1,0 +1,32 @@
+{
+  "country": "SA",
+  "country_name": "Saudi Arabia",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with the Saudi Ministry of Interior / a Saudi nationality lawyer before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": ["Saudi Arabian Citizenship System (Royal Decree), as amended by 2021 Cabinet decisions on children of Saudi women"],
+  "grants": [
+    {
+      "id": "father-saudi",
+      "nature": "automatic",
+      "summary": "The father is a Saudi citizen: the child is automatically Saudi, regardless of where the child is born.",
+      "legal_basis": "Saudi Arabian Citizenship System, Art. 1",
+      "condition": {
+        "parent_nationality": { "parent": "father", "country": "$target" }
+      },
+      "notes": "Saudi nationality law, like several others in the region, transmits citizenship automatically through the father but not the mother."
+    },
+    {
+      "id": "mother-saudi-father-not-saudi-may-apply",
+      "nature": "upon_application",
+      "summary": "The mother is a Saudi citizen and the father is not (or is unknown/stateless): since a 2021 reform, the child may apply for Saudi citizenship, but this is a discretionary application pathway, not automatic acquisition at birth.",
+      "legal_basis": "2021 Cabinet decisions amending the Saudi Arabian Citizenship System, on children of Saudi women",
+      "condition": {
+        "all": [
+          { "parent_nationality": { "parent": "mother", "country": "$target" } },
+          { "not": { "parent_nationality": { "parent": "father", "country": "$target" } } }
+        ]
+      },
+      "notes": "Historically this pathway was far more restricted/discretionary; the 2021 reform eased it, but it still requires an application (not automatic transmission) and in practice involves additional substantive requirements (e.g. residency, the mother's marital/custody situation) that are simplified away here and not modeled as conditions."
+    }
+  ]
+}

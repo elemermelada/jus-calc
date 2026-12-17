@@ -1,0 +1,19 @@
+{
+  "country": "PH",
+  "country_name": "Philippines",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with a Philippine embassy/consulate or an immigration lawyer before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": ["1987 Constitution, Art. IV §1"],
+  "grants": [
+    {
+      "id": "descent-either-parent-filipino",
+      "nature": "automatic",
+      "summary": "Born (anywhere) to at least one parent who is a Filipino citizen at the time of birth is automatically a natural-born Filipino citizen, with no generation cap.",
+      "legal_basis": "1987 Constitution Art. IV §1(2)",
+      "condition": {
+        "parent_nationality": { "parent": "any", "country": "$target" }
+      },
+      "notes": "The Philippines applies jus sanguinis only; there is no general jus soli. The Constitution and jurisprudence also presume a child of unknown parentage found in the Philippines to be a natural-born citizen, but that foundling exception is not modeled as a matchable grant here because this engine's inputs always assume known parents."
+    }
+  ]
+}

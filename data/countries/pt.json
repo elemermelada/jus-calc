@@ -1,0 +1,43 @@
+{
+  "country": "PT",
+  "country_name": "Portugal",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with a Portuguese consulate / Conservatória dos Registos Centrais before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": ["Lei da Nacionalidade (Lei 37/81), Art. 1-2"],
+  "grants": [
+    {
+      "id": "descent-declared",
+      "nature": "upon_application",
+      "summary": "Born (anywhere) to a Portuguese-citizen parent is Portuguese by origin once the birth is declared/registered; no generation limit.",
+      "legal_basis": "Lei 37/81 Art. 1.1.b",
+      "condition": {
+        "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["birth_in_country", "descent", "naturalization"] }
+      }
+    },
+    {
+      "id": "jus-soli-parent-born-in-portugal-resident",
+      "nature": "automatic",
+      "summary": "Born in Portugal to a foreign parent who was themselves born in Portugal and is resident there is automatically Portuguese.",
+      "legal_basis": "Lei 37/81 Art. 1.1.c",
+      "condition": {
+        "all": [
+          { "born_in_target": {} },
+          { "parent_born_in": { "parent": "any", "country": "$target" } }
+        ]
+      }
+    },
+    {
+      "id": "jus-soli-resident-parent-one-year",
+      "nature": "conditional",
+      "summary": "Born in Portugal to foreign parents (not themselves born there) is Portuguese if at least one parent has been legally resident in Portugal for 1+ year at the time of birth.",
+      "legal_basis": "Lei 37/81 Art. 1.1.e (as amended)",
+      "condition": {
+        "all": [
+          { "born_in_target": {} },
+          { "parent_resided_years_ge": { "parent": "any", "country": "$target", "years": 1 } }
+        ]
+      },
+      "notes": "Simplified: the actual threshold has varied by reform and by whether residence is 'regular'; verify the current figure."
+    }
+  ]
+}

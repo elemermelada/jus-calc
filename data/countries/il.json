@@ -1,0 +1,35 @@
+{
+  "country": "IL",
+  "country_name": "Israel",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with Israel's Population and Immigration Authority / an Israeli immigration lawyer before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": ["Citizenship Law, 5712-1952, Art. 4"],
+  "grants": [
+    {
+      "id": "descent-parent-not-beyond-first-generation",
+      "nature": "automatic",
+      "summary": "Born abroad to an Israeli-citizen parent is automatically Israeli, as long as that parent is not themselves already a second-(or further-)generation descent citizen born abroad.",
+      "legal_basis": "Citizenship Law, 5712-1952, Art. 4",
+      "condition": {
+        "any": [
+          { "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["birth_in_country", "naturalization"] } },
+          { "parent_generation_le": { "parent": "any", "country": "$target", "max": 1 } }
+        ]
+      }
+    },
+    {
+      "id": "descent-second-generation-plus",
+      "nature": "conditional",
+      "summary": "Born abroad to a parent who is themselves Israeli only by descent while born abroad, and who is already generation 2 or later, does not automatically transmit citizenship under Art. 4; the family may instead be able to secure citizenship by immigrating to and residing in Israel under the Law of Return.",
+      "legal_basis": "Citizenship Law, 5712-1952, Art. 4; Law of Return, 5710-1950 (separate immigration-law pathway)",
+      "condition": {
+        "all": [
+          { "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["descent"] } },
+          { "not": { "parent_generation_le": { "parent": "any", "country": "$target", "max": 1 } } },
+          { "unknown_fact": { "message": "Whether the family qualifies for and pursues immigration (aliyah) under the Law of Return -- a separate immigration-law pathway to citizenship, not an automatic descent grant -- is not captured by this input." } }
+        ]
+      },
+      "notes": "Simplified: the Law of Return pathway (immigration/residence-based, not birth-based descent) is not modeled as its own condition here; this grant only flags that it may be relevant."
+    }
+  ]
+}

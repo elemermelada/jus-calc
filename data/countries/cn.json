@@ -1,0 +1,45 @@
+{
+  "country": "CN",
+  "country_name": "China",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with a Chinese embassy/consulate or an immigration lawyer before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": ["Nationality Law of the PRC (1980), Art. 4-6"],
+  "grants": [
+    {
+      "id": "descent-chinese-parent",
+      "nature": "automatic",
+      "summary": "Born (anywhere) to at least one Chinese-citizen parent is automatically Chinese, provided that parent has not settled abroad and acquired a foreign nationality.",
+      "legal_basis": "Nationality Law Art. 4-5",
+      "condition": {
+        "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["birth_in_country", "naturalization", "descent"] }
+      },
+      "notes": "China does not recognize dual nationality. The statutory carve-out for a Chinese parent who has settled abroad and acquired a foreign nationality is only partly captured by the 'renounced' field on a nationality claim -- see the caveat grant below for cases this engine cannot verify."
+    },
+    {
+      "id": "descent-caveat-parent-settled-abroad",
+      "nature": "conditional",
+      "summary": "If the Chinese parent has settled abroad and already acquired a foreign nationality, Chinese nationality is not transmitted, even though the 'automatic' descent grant above may otherwise look satisfied.",
+      "legal_basis": "Nationality Law Art. 5",
+      "condition": {
+        "all": [
+          { "parent_nationality": { "parent": "any", "country": "$target" } },
+          { "unknown_fact": { "message": "Whether the Chinese parent has settled abroad and already acquired a foreign nationality (as distinct from the 'renounced' field, which only tracks explicit renunciation of Chinese nationality) is not captured by this input." } }
+        ]
+      },
+      "notes": "Flags the descent grant above for manual review whenever a parent is Chinese; it does not itself deny citizenship."
+    },
+    {
+      "id": "jus-soli-stateless-or-foreign-settled-parents",
+      "nature": "conditional",
+      "summary": "A narrow jus soli: born in China to parents who are both foreign nationals or stateless and have settled in China is Chinese.",
+      "legal_basis": "Nationality Law Art. 6",
+      "condition": {
+        "all": [
+          { "born_in_target": {} },
+          { "not": { "parent_nationality": { "parent": "any", "country": "$target" } } },
+          { "unknown_fact": { "message": "Whether the foreign/stateless parents have 'settled' in China is not captured by this input." } }
+        ]
+      }
+    }
+  ]
+}

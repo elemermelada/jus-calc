@@ -1,0 +1,31 @@
+{
+  "country": "KR",
+  "country_name": "South Korea",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with a Korean embassy/consulate or an immigration lawyer before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": ["Nationality Act of the Republic of Korea, Art. 2"],
+  "grants": [
+    {
+      "id": "descent-either-parent-korean",
+      "nature": "automatic",
+      "summary": "Born (anywhere) to at least one Korean-citizen parent at the time of birth is automatically Korean, gender-neutral since the 1998 reform, with no generation cap in this model.",
+      "legal_basis": "Nationality Act Art. 2(1)(1)",
+      "condition": {
+        "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["birth_in_country", "naturalization", "descent"] }
+      },
+      "notes": "Acquisition at birth is automatic and unconditional on these facts. In practice, Koreans born/raised abroad who also hold another nationality face separate dual-nationality rules requiring an election of nationality by age 22 (or loss of Korean nationality otherwise); this later obligation is not modeled here and does not affect whether the child is Korean at birth."
+    },
+    {
+      "id": "jus-soli-stateless-parents",
+      "nature": "conditional",
+      "summary": "A narrow jus soli: a child born in Korea whose parents are both unknown or stateless is Korean.",
+      "legal_basis": "Nationality Act Art. 2(1)(3)",
+      "condition": {
+        "all": [
+          { "born_in_target": {} },
+          { "unknown_fact": { "message": "Whether both parents are unknown or stateless (the basis for this narrow jus soli exception) is not captured by this input's parent nationality facts." } }
+        ]
+      }
+    }
+  ]
+}

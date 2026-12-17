@@ -1,0 +1,43 @@
+{
+  "country": "FR",
+  "country_name": "France",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with a French consulate before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": ["Code civil, Articles 18-21 (nationalité française)"],
+  "grants": [
+    {
+      "id": "descent-jus-sanguinis",
+      "nature": "automatic",
+      "summary": "Born (anywhere) to at least one French-citizen parent is automatically French, with no generation limit, as long as filiation is legally established.",
+      "legal_basis": "Code civil Art. 18",
+      "condition": {
+        "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["birth_in_country", "descent", "naturalization"] }
+      }
+    },
+    {
+      "id": "double-droit-du-sol",
+      "nature": "automatic",
+      "summary": "Born in France to a foreign parent who was themselves also born in France ('double droit du sol') is automatically French at birth.",
+      "legal_basis": "Code civil Art. 19-3",
+      "condition": {
+        "all": [
+          { "born_in_target": {} },
+          { "parent_born_in": { "parent": "any", "country": "$target" } }
+        ]
+      }
+    },
+    {
+      "id": "simple-jus-soli-at-majority",
+      "nature": "conditional",
+      "summary": "Born in France to foreign parents (no double droit du sol) acquires French nationality automatically at 18 if they have lived in France for a continuous or discontinuous period of at least 5 years since age 11; it can also be claimed earlier (from 13-16) by the parents/the minor.",
+      "legal_basis": "Code civil Art. 21-7, 21-11",
+      "condition": {
+        "all": [
+          { "born_in_target": {} },
+          { "child_resided_years_ge": { "country": "$target", "years": 5 } }
+        ]
+      },
+      "notes": "Simplified: the real rule measures residence since age 11, not from birth; this input schema only tracks total years resided."
+    }
+  ]
+}

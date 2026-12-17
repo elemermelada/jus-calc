@@ -1,0 +1,50 @@
+{
+  "country": "US",
+  "country_name": "United States",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with a US immigration attorney or the State Department (8 U.S.C. §§ 1401 et seq.) before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": [
+    "U.S. Constitution, 14th Amendment",
+    "Immigration and Nationality Act (INA) §301 (8 U.S.C. §1401)",
+    "INA §301(g) physical presence requirements"
+  ],
+  "grants": [
+    {
+      "id": "jus-soli",
+      "nature": "automatic",
+      "summary": "Born in the United States (and subject to its jurisdiction) is automatically a US citizen at birth, regardless of parents' nationality or status.",
+      "legal_basis": "14th Amendment; INA §301(a)",
+      "condition": { "born_in_target": {} },
+      "notes": "Narrow exception for children of foreign heads of state/diplomats with full immunity is not modeled here."
+    },
+    {
+      "id": "descent-both-citizen-parents",
+      "nature": "automatic",
+      "summary": "Born abroad to two US-citizen parents, at least one of whom had resided in the US at some point before the birth, is automatically a US citizen.",
+      "legal_basis": "INA §301(c)",
+      "condition": {
+        "all": [
+          { "parent_nationality": { "parent": "both", "country": "$target" } },
+          { "any": [
+            { "parent_resided_years_ge": { "parent": "any", "country": "$target", "years": 0.01 } },
+            { "unknown_fact": { "message": "Neither parent's prior US residence was specified; INA §301(c) requires at least one to have resided in the US at some point." } }
+          ] }
+        ]
+      }
+    },
+    {
+      "id": "descent-one-citizen-parent",
+      "nature": "conditional",
+      "summary": "Born abroad to one US-citizen parent and one foreign-national parent is a US citizen if the citizen parent was physically present in the US for at least 5 years before the birth (simplified; at least 2 of those after age 14 in reality).",
+      "legal_basis": "INA §301(g)",
+      "condition": {
+        "all": [
+          { "parent_nationality": { "parent": "any", "country": "$target" } },
+          { "not": { "parent_nationality": { "parent": "both", "country": "$target" } } },
+          { "parent_resided_years_ge": { "parent": "any", "country": "$target", "years": 5 } }
+        ]
+      },
+      "notes": "Simplified: real rule requires the 5 years of physical presence to include at least 2 years after age 14. Not modeled because the input schema does not track the age-breakdown of residence."
+    }
+  ]
+}

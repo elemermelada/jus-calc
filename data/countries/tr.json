@@ -1,0 +1,19 @@
+{
+  "country": "TR",
+  "country_name": "Turkey",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with a Turkish consulate / immigration lawyer before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": ["Turkish Citizenship Law No. 5901 (2009), Art. 7"],
+  "grants": [
+    {
+      "id": "descent-unconditional-unlimited-generations",
+      "nature": "automatic",
+      "summary": "Either parent is a Turkish citizen (by birth in Turkey, descent, or naturalization, with no generation limit): the child is automatically Turkish regardless of where the child is born.",
+      "legal_basis": "Turkish Citizenship Law No. 5901 (2009), Art. 7",
+      "condition": {
+        "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["birth_in_country", "descent", "naturalization"] }
+      },
+      "notes": "Turkish law has no jus soli: being born in Turkey alone, with no Turkish parent, confers no claim to Turkish citizenship. Descent-based transmission by a Turkish parent, by contrast, is unlimited in generations -- there is no cap analogous to the UK/Canada/Israel 'first generation' rules."
+    }
+  ]
+}

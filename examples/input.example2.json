@@ -1,0 +1,22 @@
+{
+  "child": {
+    "birth_country": "GB"
+  },
+  "parents": [
+    {
+      "id": "mother",
+      "role": "mother",
+      "nationalities": [
+        { "country": "LB", "acquisition": "birth_in_country" }
+      ]
+    },
+    {
+      "id": "father",
+      "role": "father",
+      "born_in": "FR",
+      "nationalities": [
+        { "country": "FR", "acquisition": "birth_in_country" }
+      ]
+    }
+  ]
+}

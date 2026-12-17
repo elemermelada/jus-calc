@@ -1,0 +1,36 @@
+{
+  "country": "IN",
+  "country_name": "India",
+  "disclaimer": "Not legal advice; simplified, unverified summary reflecting current law only (post-2004 reform; historical date-dependent rules are not modeled). Confirm with an Indian embassy/consulate or an immigration lawyer before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": ["Citizenship Act 1955 (as amended by the Citizenship (Amendment) Act 2003/2004 rules)"],
+  "grants": [
+    {
+      "id": "jus-soli-with-citizen-parent",
+      "nature": "conditional",
+      "summary": "Born in India to at least one parent who is an Indian citizen is Indian, provided the other parent is not an illegal migrant at the time of birth.",
+      "legal_basis": "Citizenship Act 1955 s.3(1)(c), as amended",
+      "condition": {
+        "all": [
+          { "born_in_target": {} },
+          { "parent_nationality": { "parent": "any", "country": "$target" } },
+          { "unknown_fact": { "message": "Whether the other (non-Indian) parent is an illegal migrant at the time of birth -- which under current law can defeat this ground of citizenship -- is not captured by this input." } }
+        ]
+      },
+      "notes": "Under current (post-2004) law, India does not grant citizenship by jus soli alone -- i.e. being born in India to two non-citizen parents, neither of whom is Indian, confers no citizenship under this ground, and this engine correctly reports no matching grant in that case."
+    },
+    {
+      "id": "descent-registered-within-one-year",
+      "nature": "conditional",
+      "summary": "Born abroad to an Indian-citizen parent is Indian only if the birth is registered at an Indian consulate within one year of birth (or with Central Government permission thereafter).",
+      "legal_basis": "Citizenship Act 1955 s.4",
+      "condition": {
+        "all": [
+          { "not": { "born_in_target": {} } },
+          { "parent_nationality": { "parent": "any", "country": "$target" } },
+          { "parent_registered_by_deadline": { "parent": "any", "country": "$target" } }
+        ]
+      }
+    }
+  ]
+}

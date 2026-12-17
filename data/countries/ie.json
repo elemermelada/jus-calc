@@ -1,0 +1,60 @@
+{
+  "country": "IE",
+  "country_name": "Ireland",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with the Irish Naturalisation and Immigration Service before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": ["Irish Nationality and Citizenship Act 1956 (as amended, incl. the Twenty-seventh Amendment / 2004 Act)"],
+  "grants": [
+    {
+      "id": "jus-soli-parent-irish-or-british-or-entitled",
+      "nature": "automatic",
+      "summary": "Born on the island of Ireland to a parent who is Irish, British, or entitled to reside in Ireland/NI without restriction, is automatically Irish.",
+      "legal_basis": "Irish Nationality and Citizenship Act 1956 s.6A(1)(a)-(c)",
+      "condition": {
+        "all": [
+          { "born_in_target": {} },
+          { "any": [
+            { "parent_nationality": { "parent": "any", "country": "$target" } },
+            { "parent_nationality": { "parent": "any", "country": "GB" } },
+            { "unknown_fact": { "message": "Whether a parent was 'entitled to reside in Ireland or NI without restriction' (e.g. EU free movement rights, refugee status) is not captured by this input." } }
+          ] }
+        ]
+      }
+    },
+    {
+      "id": "jus-soli-reckonable-residence",
+      "nature": "conditional",
+      "summary": "Born in Ireland to parents with neither Irish/British nationality nor an unrestricted right to reside is still Irish if a parent had 3 years of 'reckonable residence' in Ireland out of the 4 years before the birth.",
+      "legal_basis": "Irish Nationality and Citizenship Act 1956 s.6A(1)(d)",
+      "condition": {
+        "all": [
+          { "born_in_target": {} },
+          { "parent_resided_years_ge": { "parent": "any", "country": "$target", "years": 3 } }
+        ]
+      },
+      "notes": "Simplified: the real test is 3 of the preceding 4 years, specific residence types excluded (e.g. asylum seekers awaiting a decision, students) are not modeled."
+    },
+    {
+      "id": "descent-registered",
+      "nature": "upon_application",
+      "summary": "Born abroad to an Irish-citizen parent is entitled to Irish citizenship, formalised by registering in the Foreign Births Register.",
+      "legal_basis": "Irish Nationality and Citizenship Act 1956 s.7",
+      "condition": {
+        "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["birth_in_country", "naturalization"] }
+      }
+    },
+    {
+      "id": "descent-grandparent-chain",
+      "nature": "conditional",
+      "summary": "Born abroad to a parent who is themselves Irish only through Foreign Births Register registration (i.e. a grandparent/further ancestor was the Irish-born link) is only Irish if that parent registered their OWN Foreign Birth before this child's birth.",
+      "legal_basis": "Irish Nationality and Citizenship Act 1956 s.7",
+      "condition": {
+        "all": [
+          { "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["descent"] } },
+          { "parent_registered_by_deadline": { "parent": "any", "country": "$target" } }
+        ]
+      },
+      "notes": "Unlike the UK/Canada, Ireland does not hard-cap generations; each generation just needs to have registered before the next child's birth for the chain to continue unbroken."
+    }
+  ]
+}

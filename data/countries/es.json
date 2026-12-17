@@ -1,0 +1,54 @@
+{
+  "country": "ES",
+  "country_name": "Spain",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with a Spanish consulate (Registro Civil) before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": ["Código Civil, Art. 17-18"],
+  "grants": [
+    {
+      "id": "descent",
+      "nature": "automatic",
+      "summary": "Born (anywhere) to at least one Spanish-citizen parent is automatically Spanish by origin ('de origen'), no generation limit when the Spanish parent themselves was born in Spain.",
+      "legal_basis": "Código Civil Art. 17.1.a",
+      "condition": {
+        "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["birth_in_country", "naturalization"] }
+      }
+    },
+    {
+      "id": "double-droit-du-sol",
+      "nature": "automatic",
+      "summary": "Born in Spain to a foreign parent who was themselves also born in Spain is automatically Spanish.",
+      "legal_basis": "Código Civil Art. 17.1.b",
+      "condition": {
+        "all": [
+          { "born_in_target": {} },
+          { "parent_born_in": { "parent": "any", "country": "$target" } }
+        ]
+      }
+    },
+    {
+      "id": "jus-soli-stateless-avoidance",
+      "nature": "conditional",
+      "summary": "Born in Spain to foreign parents (no Spanish ancestry) is Spanish if the child would otherwise be stateless, i.e. neither parent's country grants nationality by descent.",
+      "legal_basis": "Código Civil Art. 17.1.c",
+      "condition": {
+        "all": [
+          { "born_in_target": {} },
+          { "unknown_fact": { "message": "Whether the child would otherwise be stateless depends on the parents' own countries' descent rules, which is not something this engine cross-checks automatically -- inspect the parents' own country result entries." } }
+        ]
+      }
+    },
+    {
+      "id": "descent-second-generation-abroad",
+      "nature": "conditional",
+      "summary": "Born abroad to a Spanish parent who was themselves born abroad (generation 2+) can still acquire Spanish nationality by option/declaration rather than automatically.",
+      "legal_basis": "Código Civil Art. 17.1 / 20",
+      "condition": {
+        "all": [
+          { "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["descent"] } },
+          { "unknown_fact": { "message": "Whether this generation still qualifies by option/declaration (vs. automatic origin nationality) depends on exactly how the parent's own nationality was acquired -- consult a specialist." } }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "country": "JP",
+  "country_name": "Japan",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with a Japanese embassy/consulate or an immigration lawyer before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": ["Nationality Act (Act No. 147 of 1950), Art. 2-3"],
+  "grants": [
+    {
+      "id": "descent-either-parent-japanese",
+      "nature": "automatic",
+      "summary": "Born (anywhere) to at least one Japanese-citizen parent is automatically Japanese, regardless of the parent's sex and with no generation cap, since the 1985 gender-neutral reform.",
+      "legal_basis": "Nationality Act Art. 2(1)-(2)",
+      "condition": {
+        "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["birth_in_country", "naturalization", "descent"] }
+      },
+      "notes": "Japan is pure jus sanguinis: this is the only ordinary route to Japanese nationality at birth. No generation limit is imposed on transmission by descent."
+    },
+    {
+      "id": "stateless-avoidance-born-in-japan",
+      "nature": "conditional",
+      "summary": "A narrow statelessness-avoidance exception: a child born in Japan to parents who are both unknown or stateless is Japanese.",
+      "legal_basis": "Nationality Act Art. 2(3)",
+      "condition": {
+        "all": [
+          { "born_in_target": {} },
+          { "unknown_fact": { "message": "Whether both parents are unknown or stateless (the sole basis for this exception, Japan having essentially no other jus soli) is not captured by this input's parent nationality/acquisition facts." } }
+        ]
+      },
+      "notes": "Japan otherwise has no jus soli at all; this provision exists purely to avoid statelessness for foundlings/children of stateless parents."
+    }
+  ]
+}

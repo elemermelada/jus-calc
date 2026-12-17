@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "jus-calculator/input.schema.json",
+  "title": "Jus Calculator Input",
+  "description": "Facts about a child's birth and parents, used to determine candidate nationality statuses.",
+  "type": "object",
+  "required": ["child", "parents"],
+  "additionalProperties": false,
+  "properties": {
+    "child": {
+      "type": "object",
+      "required": ["birth_country"],
+      "additionalProperties": false,
+      "properties": {
+        "birth_country": {
+          "type": "string",
+          "description": "ISO 3166-1 alpha-2 code of the country where the child is/was born.",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "birth_date": {
+          "type": "string",
+          "description": "ISO 8601 date. Optional, but some countries' rules changed over time (e.g. gender-discriminatory transmission rules reformed on a given date) and the engine can only apply date-sensitive rules if this is given.",
+          "format": "date"
+        },
+        "born_in_wedlock": {
+          "type": "boolean",
+          "description": "Whether the child's parents were married to each other at the time of birth (or, in some jurisdictions, whether paternity was legally recognized). Some countries still condition transmission by the father on this. Omit if unknown/not applicable."
+        },
+        "registered_at_consulate": {
+          "type": "boolean",
+          "description": "Whether the birth has already been registered with a consulate/embassy of a relevant country. Some descent-based grants require registration within a time limit; leave unset if not yet decided."
+        },
+        "residency": {
+          "type": "array",
+          "description": "The CHILD's own periods of habitual residence, for countries that grant nationality automatically once a child born there has resided there to a certain age (e.g. France, Australia, South Africa). Usually only knowable in hindsight; omit if the child hasn't reached the relevant age yet.",
+          "items": { "$ref": "#/$defs/residencyPeriod" }
+        }
+      }
+    },
+    "parents": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": { "$ref": "#/$defs/parent" }
+    }
+  },
+  "$defs": {
+    "residencyPeriod": {
+      "type": "object",
+      "required": ["country", "years"],
+      "additionalProperties": false,
+      "properties": {
+        "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "years": { "type": "number", "minimum": 0 },
+        "as_of": {
+          "type": "string",
+          "enum": ["before_birth", "any_time"],
+          "default": "before_birth",
+          "description": "For a parent: whether residence occurred before the child's birth. For a child: ignored (residency is always since the child's birth)."
+        }
+      }
+    },
+    "parent": {
+      "type": "object",
+      "required": ["id", "nationalities"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Free-form identifier, e.g. 'parent1' or 'mother'. Must be unique within the input."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["mother", "father", "parent"],
+          "description": "Legal/biological role, used only where a country's law still differentiates transmission by mother vs. father (mostly legacy/reformed rules). Use 'parent' if not applicable or not known."
+        },
+        "born_in": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$",
+          "description": "ISO 3166-1 alpha-2 code of the country where this parent was born. Needed for 'double jus soli' type rules (e.g. France, Spain) where a parent born in the country extends jus soli to the child."
+        },
+        "residency": {
+          "type": "array",
+          "description": "Periods of habitual residence relevant to conditional jus soli or descent-registration rules.",
+          "items": { "$ref": "#/$defs/residencyPeriod" }
+        },
+        "nationalities": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/nationalityClaim" }
+        }
+      }
+    },
+    "nationalityClaim": {
+      "type": "object",
+      "required": ["country", "acquisition"],
+      "additionalProperties": false,
+      "properties": {
+        "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "acquisition": {
+          "type": "string",
+          "enum": ["birth_in_country", "descent", "naturalization", "marriage", "unknown"],
+          "description": "How this parent acquired this nationality. 'birth_in_country' covers both jus soli and being born a citizen by descent in-country; 'descent' means acquired abroad through an ancestor without being born in the country itself."
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Only meaningful when acquisition='descent'. 1 = this parent is the first generation born/acquiring abroad from a citizen ancestor. 2 = this parent already acquired it from a grandparent who was themselves generation 1, etc. Used for countries that cap transmission by descent to N generations born abroad."
+        },
+        "naturalized_before_child_birth": {
+          "type": "boolean",
+          "description": "Only meaningful when acquisition='naturalization'. Defaults to true if omitted."
+        },
+        "renounced": {
+          "type": "boolean",
+          "description": "Whether this parent has since renounced/lost this nationality. Defaults to false."
+        },
+        "registered_by_deadline": {
+          "type": "boolean",
+          "description": "Whether this parent's own acquisition by descent was registered within any applicable deadline (where relevant to that parent's generation chain). Leave unset if unknown/not applicable."
+        }
+      }
+    }
+  }
+}

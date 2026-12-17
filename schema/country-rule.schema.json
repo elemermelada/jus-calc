@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "jus-calculator/country-rule.schema.json",
+  "title": "Country Nationality Rule File",
+  "description": "Generic, country-agnostic encoding of one country's rules for acquiring nationality at/around birth through parentage or place of birth. One file per country. NOT LEGAL ADVICE: data entered here is a best-effort summary for a vibecoded tool, not verified by a lawyer, and must be reviewed against the actual statute before being relied on.",
+  "type": "object",
+  "required": ["country", "country_name", "grants", "disclaimer"],
+  "additionalProperties": false,
+  "properties": {
+    "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "country_name": { "type": "string" },
+    "disclaimer": {
+      "type": "string",
+      "description": "Must restate that this file is not authoritative and needs legal verification."
+    },
+    "last_reviewed": {
+      "type": "string",
+      "format": "date",
+      "description": "When this file's content was last checked/updated by a human."
+    },
+    "sources": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Statute names / citations (not necessarily URLs) the rules are based on, so a reader can go verify."
+    },
+    "grants": {
+      "type": "array",
+      "description": "Ordered list of distinct legal bases on which this country's nationality can be acquired at birth. Evaluated in order; the engine reports every grant whose condition is satisfied (a child can qualify through more than one basis), plus diagnostics for grants that were close but failed.",
+      "items": { "$ref": "#/$defs/grant" }
+    }
+  },
+  "$defs": {
+    "grant": {
+      "type": "object",
+      "required": ["id", "nature", "condition", "summary"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "description": "Short stable slug, e.g. 'jus-sanguinis-unlimited-descent'." },
+        "nature": {
+          "type": "string",
+          "enum": ["automatic", "upon_application", "conditional"],
+          "description": "automatic = acquired by operation of law at birth, no act required. upon_application = the child qualifies as of right but a parent/guardian must file a registration/claim (procedural only). conditional = acquisition depends on substantive facts (residency, generation limits, marital status, etc.) beyond just filing paperwork."
+        },
+        "summary": { "type": "string", "description": "One-sentence human-readable description of this basis." },
+        "legal_basis": { "type": "string", "description": "e.g. 'Nationality Act Art. 2(1)'." },
+        "condition": { "$ref": "#/$defs/condition" },
+        "notes": { "type": "string" }
+      }
+    },
+    "condition": {
+      "description": "A boolean expression tree evaluated against the input. Exactly one of the keys below is present.",
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "properties": {
+        "all": { "type": "array", "items": { "$ref": "#/$defs/condition" }, "minItems": 1 },
+        "any": { "type": "array", "items": { "$ref": "#/$defs/condition" }, "minItems": 1 },
+        "not": { "$ref": "#/$defs/condition" },
+
+        "born_in_target": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "description": "True if the child was born in this country ($target, i.e. the country this rule file belongs to)."
+        },
+        "parent_nationality": {
+          "type": "object",
+          "required": ["parent"],
+          "additionalProperties": false,
+          "properties": {
+            "parent": { "$ref": "#/$defs/parentSelector" },
+            "country": { "type": "string", "description": "ISO code, or '$target' for this rule file's own country.", "default": "$target" },
+            "acquisition": {
+              "type": "array",
+              "items": { "type": "string", "enum": ["birth_in_country", "descent", "naturalization", "marriage", "unknown"] },
+              "description": "Restrict to these acquisition modes; omit to match any."
+            },
+            "not_renounced": { "type": "boolean", "default": true, "description": "If true (default), a renounced claim does not count." }
+          }
+        },
+        "parent_born_in": {
+          "type": "object",
+          "required": ["parent"],
+          "additionalProperties": false,
+          "properties": {
+            "parent": { "$ref": "#/$defs/parentSelector" },
+            "country": { "type": "string", "default": "$target" }
+          }
+        },
+        "parent_generation_le": {
+          "type": "object",
+          "required": ["parent", "max"],
+          "additionalProperties": false,
+          "properties": {
+            "parent": { "$ref": "#/$defs/parentSelector" },
+            "country": { "type": "string", "default": "$target" },
+            "max": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "child_resided_years_ge": {
+          "type": "object",
+          "required": ["years"],
+          "additionalProperties": false,
+          "properties": {
+            "country": { "type": "string", "default": "$target" },
+            "years": { "type": "number" }
+          },
+          "description": "True if the child's own recorded residency in the country reaches this many years (for age-based automatic acquisition rules)."
+        },
+        "parent_resided_years_ge": {
+          "type": "object",
+          "required": ["parent", "years"],
+          "additionalProperties": false,
+          "properties": {
+            "parent": { "$ref": "#/$defs/parentSelector" },
+            "country": { "type": "string", "default": "$target" },
+            "years": { "type": "number" }
+          }
+        },
+        "parent_role_is": {
+          "type": "object",
+          "required": ["parent", "role"],
+          "additionalProperties": false,
+          "properties": {
+            "parent": { "$ref": "#/$defs/parentSelector" },
+            "role": { "type": "string", "enum": ["mother", "father", "parent"] }
+          }
+        },
+        "born_in_wedlock": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": { "equals": { "type": "boolean", "default": true } }
+        },
+        "parent_registered_by_deadline": {
+          "type": "object",
+          "required": ["parent"],
+          "additionalProperties": false,
+          "properties": {
+            "parent": { "$ref": "#/$defs/parentSelector" },
+            "country": { "type": "string", "default": "$target" }
+          }
+        },
+        "unknown_fact": {
+          "type": "object",
+          "required": ["message"],
+          "additionalProperties": false,
+          "properties": {
+            "message": { "type": "string", "description": "Explains what real-world fact/legal nuance this stands in for, when it cannot be reduced to the available predicates. Always evaluates to false for 'not_applicable' purposes but is surfaced distinctly so the output can say 'needs manual legal review' instead of a flat no." }
+          }
+        }
+      }
+    },
+    "parentSelector": {
+      "type": "string",
+      "enum": ["any", "both", "mother", "father"],
+      "description": "'any' = at least one parent; 'both' = every parent; 'mother'/'father' = the parent with that role (if present in input)."
+    }
+  }
+}

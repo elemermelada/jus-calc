@@ -1,0 +1,19 @@
+{
+  "country": "LB",
+  "country_name": "Lebanon",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with a Lebanese consulate / nationality lawyer before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": ["Lebanese Nationality Law (Decree No. 15/1925, as amended) -- note: this law does not permit Lebanese mothers to transmit nationality to their children automatically, a well-documented, actively controversial gap; see context in the grant notes below"],
+  "grants": [
+    {
+      "id": "father-lebanese",
+      "nature": "automatic",
+      "summary": "The father is a Lebanese citizen: the child is automatically Lebanese, regardless of where the child is born.",
+      "legal_basis": "Decree No. 15/1925 (as amended), Art. 1",
+      "condition": {
+        "parent_nationality": { "parent": "father", "country": "$target" }
+      },
+      "notes": "Lebanese nationality law is gender-discriminatory: a Lebanese MOTHER cannot automatically transmit nationality to her child. A child born to a Lebanese mother and a non-Lebanese, unknown, or absent father has no automatic claim under this law and is correctly evaluated as not_applicable by this file (there is deliberately no mother-transmission grant here). This gap has long been criticized by Lebanese and international human-rights groups as leaving some children stateless or dependent entirely on the father's nationality/status, and reform has been debated for years in the Lebanese parliament without being enacted as of this review."
+    }
+  ]
+}

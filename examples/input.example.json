@@ -1,0 +1,28 @@
+{
+  "child": {
+    "birth_country": "DE",
+    "birth_date": "2026-03-01",
+    "born_in_wedlock": true
+  },
+  "parents": [
+    {
+      "id": "father",
+      "role": "father",
+      "born_in": "IT",
+      "nationalities": [
+        { "country": "IT", "acquisition": "birth_in_country" }
+      ]
+    },
+    {
+      "id": "mother",
+      "role": "mother",
+      "born_in": "US",
+      "residency": [
+        { "country": "US", "years": 10, "as_of": "before_birth" }
+      ],
+      "nationalities": [
+        { "country": "US", "acquisition": "birth_in_country" }
+      ]
+    }
+  ]
+}

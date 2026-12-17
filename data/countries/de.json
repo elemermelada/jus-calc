@@ -1,0 +1,46 @@
+{
+  "country": "DE",
+  "country_name": "Germany",
+  "disclaimer": "Not legal advice; simplified, unverified summary. Confirm with a German consulate before relying on this.",
+  "last_reviewed": "2026-12-17",
+  "sources": ["Staatsangehörigkeitsgesetz (StAG) §§3, 4, 29"],
+  "grants": [
+    {
+      "id": "descent-parent-born-or-naturalized-in-germany",
+      "nature": "automatic",
+      "summary": "Born (anywhere) to a German-citizen parent who was themselves born in Germany or naturalised (not merely a citizen 'by descent' born abroad) is automatically German.",
+      "legal_basis": "StAG §4(1)",
+      "condition": {
+        "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["birth_in_country", "naturalization"] }
+      }
+    },
+    {
+      "id": "descent-parent-born-abroad-after-2000-must-register",
+      "nature": "conditional",
+      "summary": "Born abroad to a German parent who was themselves born abroad after 1 Jan 2000 and is German only 'by descent' only acquires German citizenship if the birth is registered with a German mission within one year.",
+      "legal_basis": "StAG §4(4)",
+      "condition": {
+        "all": [
+          { "parent_nationality": { "parent": "any", "country": "$target", "acquisition": ["descent"] } },
+          { "not": { "born_in_target": {} } },
+          { "parent_registered_by_deadline": { "parent": "any", "country": "$target" } }
+        ]
+      },
+      "notes": "If the child is instead born IN Germany, ordinary jus soli (below) or the general descent rule may still apply regardless of this one-year registration rule."
+    },
+    {
+      "id": "jus-soli-conditional",
+      "nature": "conditional",
+      "summary": "Born in Germany to foreign parents, neither of whom is German, is automatically German if at least one parent has had habitual/legal residence in Germany for 5+ years and holds a permanent right of residence.",
+      "legal_basis": "StAG §4(3)",
+      "condition": {
+        "all": [
+          { "born_in_target": {} },
+          { "not": { "parent_nationality": { "parent": "any", "country": "$target" } } },
+          { "parent_resided_years_ge": { "parent": "any", "country": "$target", "years": 5 } },
+          { "unknown_fact": { "message": "Whether the resident parent holds a qualifying permanent right of residence (not just 5 years' presence) is not captured by this input." } }
+        ]
+      }
+    }
+  ]
+}
